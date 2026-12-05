@@ -1,0 +1,20 @@
+[Unit]
+Description=Run a due Foldleaf memory review, at most daily
+RequiresMountsFor=/data/grokbot-memory-v1/store
+
+[Service]
+Type=oneshot
+User=foldleaf
+Group=foldleaf
+WorkingDirectory=/opt/foldleaf
+Environment=MEMORY_ROOT=/data/grokbot-memory-v1/store
+EnvironmentFile=/etc/foldleaf/memory.env
+ExecStart=/opt/foldleaf/.venv/bin/python -B -m memory_mcp review-tick
+UMask=0077
+TimeoutStartSec=4min
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateNetwork=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/data/grokbot-memory-v1/store/.review

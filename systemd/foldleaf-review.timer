@@ -1,0 +1,12 @@
+[Unit]
+Description=Check whether Foldleaf's daily review is due
+
+[Timer]
+OnCalendar=minutely
+AccuracySec=1s
+Persistent=true
+WakeSystem=false
+Unit=foldleaf-review-tick.service
+
+[Install]
+WantedBy=timers.target
